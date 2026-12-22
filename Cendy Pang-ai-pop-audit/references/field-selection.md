@@ -6,7 +6,7 @@ Use this reference only for Mode A.
 
 1. Follow a customer-specific `要/不要` field row when the user supplies one.
 2. Keep fields required to join, score, filter, or execute a recommendation even if they are not displayed. Working-only fields stay outside the visible workbook when possible.
-3. Without a customer-specific field row, use the cross-client default below. It is based on the confirmed Zhio and Jiniu templates.
+3. Without a customer-specific field row, use the cross-client default below. It is based on the confirmed Customer A and Customer B templates.
 4. Do not append available export fields merely because they exist.
 
 ## Cross-client default exclusions

@@ -34,7 +34,7 @@
 
   # 否定商品
   {"profileId":"2950993281269288","campaignType":"sponsoredProducts","campaignId":44400757,
-   "adGroupId":133264344,"asin":"B0G2Q34L8H","expressionType":"asinSameAs"}
+   "adGroupId":133264344,"asin":"B0EXAMPLE8","expressionType":"asinSameAs"}
 
 用法：
   python build_negative_batches.py --items approved.json --outdir batches \

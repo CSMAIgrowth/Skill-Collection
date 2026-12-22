@@ -241,7 +241,7 @@ get_operation_log(profileIds=[...], dateStart='YYYY-MM-DD', dateEnd='YYYY-MM-DD'
         "id": 444796523073589,
         "profileId": "2950993281269288",
         "campaignType": "sponsoredProducts",
-        "expression": [{"type": "asinSameAs", "value": "B0D2XRXNGY"}]
+        "expression": [{"type": "asinSameAs", "value": "B0EXAMPLE7"}]
       }
     ]
   }
