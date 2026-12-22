@@ -14,7 +14,7 @@
 
 **ASIN → amazonAdId / campaignId:**
 ```json
-{"profileIds": [4404871489220462], "entity": "productAd", "filters": {"asin": "B0DPG55T3C"}, "userContext": "Resolve ASIN to ad/campaign ID"}
+{"profileIds": [4404871489220462], "entity": "productAd", "filters": {"asin": "B0EXAMPLE9"}, "userContext": "Resolve ASIN to ad/campaign ID"}
 ```
 
 Then pass the resolved ID(s) into `get_operation_log`'s `resourceIds`. For example, if the campaign lookup above returned `campaignId: 298539385213868`:

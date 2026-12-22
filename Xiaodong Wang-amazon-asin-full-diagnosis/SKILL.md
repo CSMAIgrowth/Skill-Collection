@@ -74,7 +74,7 @@ AOV口径(硬约束): asin级 TotalSalesAmount÷OrderCount = **每单金额**, �
   **不是每套单价**; 报告表格必须标注口径; 需每套单价用 keepa 成交价或 GMV÷订单÷套/单
 ```
 
-反例（实战教训 · B0FQHS2P6C · 2026-09-23）：asin_sales_trend 声称父ASIN月均价 $65.49/68.99↔$39.99 隔月振荡，据此推出"促销依赖/促销摧毁收入-34.4%"等根因；但 keepa buyBox 真实成交为 $35.98-$49.99 区间高频切换（6个月13个改价点），$65+ 价位根本不存在，且两个广告对比窗口主体价格相同($39.98)——整条根因链错误、报告被迫重建。错误根源：信了 asin_sales_trend 单源价格/销售额，未与 keepa/后台交叉验证。
+反例（实战教训 · B0EXAMPLE1 · 2026-09-23）：asin_sales_trend 声称父ASIN月均价 $65.49/68.99↔$39.99 隔月振荡，据此推出"促销依赖/促销摧毁收入-34.4%"等根因；但 keepa buyBox 真实成交为 $35.98-$49.99 区间高频切换（6个月13个改价点），$65+ 价位根本不存在，且两个广告对比窗口主体价格相同($39.98)——整条根因链错误、报告被迫重建。错误根源：信了 asin_sales_trend 单源价格/销售额，未与 keepa/后台交叉验证。
 
 ### Step 3: Review评论分析
 
@@ -89,7 +89,7 @@ AOV口径(硬约束): asin级 TotalSalesAmount÷OrderCount = **每单金额**, �
   必须按 skus 字段逐条过滤差评/好评归属，严禁把其他变体（4A/10A）的差评扣到目标变体头上推导根因。
   正确做法: ① 分别统计"目标变体自身评论"与"父体全变体评论"；② 目标变体自身差评才是产品力问题；
   ③ 其他变体的差评归为"父ASIN差评污染"（影响目标变体CVR的隐性外因，解法是差评隔离/拆分变体/A+区隔，而非整改目标变体本身）。
-  反例（B0F3C4FR8K · 2026-10-10）: 诊断25A变体，却把4条差评（实为10A/4A变体的"实际输出仅2A/充电18h/用几次就坏"）
+  反例（B0EXAMPLE2 · 2026-10-10）: 诊断25A变体，却把4条差评（实为10A/4A变体的"实际输出仅2A/充电18h/用几次就坏"）
   当成"25A虚标"根因，推出错误的"Listing整改解决25A虚标"P0建议；实际25A变体自身8条评论全4-5★、0差评，
   且差评抱怨的"2A慢充"恰是25A大电流的卖点。CVR低的真因是社会证明不足(8评论vs竞品21278)+父体差评污染+大词流量泛，与产品虚标无关。
 ```
@@ -138,7 +138,7 @@ AOV口径(硬约束): asin级 TotalSalesAmount÷OrderCount = **每单金额**, �
 获取: 所有授权profile，匹配站点确定profileId
 
 // 6.2 ⚠️ Profile 归属验证（硬约束，不可跳过）
-// 当同站点有多个 profile 时（如 Popvil / Popvil-Fashion / Huining），
+// 当同站点有多个 profile 时（如 BrandA / BrandA-Fashion / BrandB），
 // 必须对每个候选 profile 跑 productAd+asin 过滤，只有返回 >0 行的才是正确 profile。
 // 返回 0 行 = 该 ASIN 不在此 profile，这是铁证，不可用 campaignName like 绕过。
 工具: sparkx-{tenant} → get_entity_metadata
@@ -209,7 +209,7 @@ AOV口径(硬约束): asin级 TotalSalesAmount÷OrderCount = **每单金额**, �
    - 「直接对标」「最大威胁」「比我方便宜」等判断**必须取自同档位竞品**；跨档位时一律用单台价表述并注明配置差异
    - 竞品拦截目标、对比图/创意同样受此约束：只对同档位竞品做「规格/价格对比图」，对邻接层改用「升级到 N-Pack」的加购叙事
    - 若同类目**无同档位竞品**，明确说明，改用单台经济性对比并把"配置不同"列为 caveat
-   - 反例（本 skill 实战教训 · B0H1VZY7W2）：本品是 FAMVIVA 太阳能 PTZ **4-Pack** $149.99（单台 $37.5），报告却把**单机** Tapo C660 KIT（B0F5LPQZPT）$115.99 标为「← 直接对标 · 比我方便宜」——$115.99 是单台价，论单台本品反而便宜约 3 倍；真正的直接对标应是 SOLIOM 4-Cam $349 / Carltec 4-Pack $249.99 / eufy 4-cam $349.99 等同为 4 机的产品。该错还传导到广告拦截（把单机 C660 当 #1 拦截目标）与 Week3「对标 C660 做规格/价格对比图」（4 台 vs 1 台，苹果比橘子）。根因：数据已折算单台价，却没把「配置对齐」当成前置硬约束，导致分层与结论串档。
+   - 反例（本 skill 实战教训 · B0EXAMPLE3）：本品是 某品牌太阳能 PTZ **4-Pack** $149.99（单台 $37.5），报告却把**单机** 竞品甲（B0EXAMPLE4）$115.99 标为「← 直接对标 · 比我方便宜」——$115.99 是单台价，论单台本品反而便宜约 3 倍；真正的直接对标应是 竞品乙 4-Cam $349 / 竞品丙 4-Pack $249.99 / 竞品丁 4-cam $349.99 等同为 4 机的产品。该错还传导到广告拦截（把单机竞品甲 当 #1 拦截目标）与 Week3「对标竞品甲 做规格/价格对比图」（4 台 vs 1 台，苹果比橘子）。根因：数据已折算单台价，却没把「配置对齐」当成前置硬约束，导致分层与结论串档。
 
 1. **定价定位**: 本品**单台价** vs 同档位竞品单台价 vs 类目均价 → 判断价格带竞争力（跨档位绝不比绝对售价）
 2. **评分门槛**: 类目销量按评分带分布 → 本品是否跨过4.5★门槛
@@ -282,7 +282,7 @@ AOV口径(硬约束): asin级 TotalSalesAmount÷OrderCount = **每单金额**, �
 5. 自身排名螺旋: sif listing_traffic_overview 月自然分跌幅 vs 类目需求同期跌幅 → 自然分跌幅显著大于大盘=份额丢失(螺旋)；keepa BSR月均辅证
 6. 广告掩盖: sif 月广告分 → 期中广告加投(广告分大涨+自然占比大跌)后回落=掩盖后塌方放大器
 结论模板: 外因季节性 × 内因排名螺旋 × 广告掩盖 三层叠加；残余不确定性必须注明（如词级自然排名周序列未取到）
-反例（B0FQHS2P6C · 2026-09-23）：Sessions -48.8% 初疑提价所致，查实两窗口主体价格相同；真因=泛遮光词ABA -36%季节回落(42.8%流量压该单词) × 自然分-59%排名螺旋 × 8月广告加投(+132%)掩盖后9月回落。若不做季节性对照（niche词+9.5%不跌），会误判为大盘衰退或活动做坏。
+反例（B0EXAMPLE1 · 2026-09-23）：Sessions -48.8% 初疑提价所致，查实两窗口主体价格相同；真因=泛遮光词ABA -36%季节回落(42.8%流量压该单词) × 自然分-59%排名螺旋 × 8月广告加投(+132%)掩盖后9月回落。若不做季节性对照（niche词+9.5%不跌），会误判为大盘衰退或活动做坏。
 
 ## 输出格式
 
@@ -309,14 +309,14 @@ AOV口径(硬约束): asin级 TotalSalesAmount÷OrderCount = **每单金额**, �
 
 - sellersprite的`review`/`traffic_keyword`/`traffic_source`/`competitor_lookup`参数名是`marketplace`不是`country`
 - `traffic_keyword`/`traffic_source`/`competitor_lookup`需要`request`包装对象
-- **Profile 归属必须用 productAd+asin 验证，不可按名字/类目猜**：同租户同站点有多个 profile 时（如 Popvil / Popvil-Fashion），对每个候选跑 `get_entity_metadata(entity:"productAd", filters:{asin:[子ASIN列表]})`，返回 0 行即排除，>0 行才是正确 profile。严禁在 0 行 profile 上用 `campaignName like` 拉数据替代（会命中同品牌其他产品线的活动，导致根因判断完全错误）。教训源自 B0H36J3FFP：按"服装→Popvil-Fashion"猜错 profile，productAd 返回 0 行未当红灯，用 campaignName like %popvil% 拉到另一条产品线 24 个活动，得出"AI 节流致死"的错误结论（实际正确 profile 无 AI 托管，根因是人工暂停+预算清零）。
+- **Profile 归属必须用 productAd+asin 验证，不可按名字/类目猜**：同租户同站点有多个 profile 时（如 BrandA / BrandA-Fashion），对每个候选跑 `get_entity_metadata(entity:"productAd", filters:{asin:[子ASIN列表]})`，返回 0 行即排除，>0 行才是正确 profile。严禁在 0 行 profile 上用 `campaignName like` 拉数据替代（会命中同品牌其他产品线的活动，导致根因判断完全错误）。教训源自 B0EXAMPLE5：按"服装→BrandA-Fashion"猜错 profile，productAd 返回 0 行未当红灯，用 campaignName like %branda% 拉到另一条产品线 24 个活动，得出"AI 节流致死"的错误结论（实际正确 profile 无 AI 托管，根因是人工暂停+预算清零）。
 - SparkX `get_entity_metadata`必填`userContext`(string≤100字符)
 - SparkX campaign级perf不支持按productAd.asin过滤，需先查全量再按名称筛选
 - `get_ads_perf`中`campaign.campaignId_`是Amazon ID，非内部ID
 - 流量关键词用**子ASIN**查询，父ASIN通常返回空
-- **asin_sales_trend 的价格/销售额/销量均不可信**：price/averagePrice 可能与 keepa buyBox 真实成交价严重不符，parentSalesRevenue 系用该错误价格反推，parentUnitSales 与后台 OrderCount 差 1.3-2 倍；价格一律以 keepa_info buyBox 逐日序列为准、销量以 SparkX asin 口径 TotalSalesAmount/OrderCount 为准，asin_sales_trend 仅作趋势形态参考（反例 B0FQHS2P6C：凭空推出"$65↔$40隔月振荡"，实际为 $35.98-$49.99 高频切换）
+- **asin_sales_trend 的价格/销售额/销量均不可信**：price/averagePrice 可能与 keepa buyBox 真实成交价严重不符，parentSalesRevenue 系用该错误价格反推，parentUnitSales 与后台 OrderCount 差 1.3-2 倍；价格一律以 keepa_info buyBox 逐日序列为准、销量以 SparkX asin 口径 TotalSalesAmount/OrderCount 为准，asin_sales_trend 仅作趋势形态参考（反例 B0EXAMPLE1：凭空推出"$65↔$40隔月振荡"，实际为 $35.98-$49.99 高频切换）
 - 对比期建议: 近30天 vs 前30天（环比），或近7天 vs 前7天（短期波动）
-- **多件装(N-Pack/N-Cam/KIT/bundle)对标必须先折算单台价、按配置档位分层**：单机/2-Pack 不可作为 4-Pack 本品的「直接对标」，跨档位比绝对售价无效；直接对标只取同台数竞品，邻接层只做「升级到 N-Pack」叙事（详见分析框架一.0，教训源自 B0H1VZY7W2）
+- **多件装(N-Pack/N-Cam/KIT/bundle)对标必须先折算单台价、按配置档位分层**：单机/2-Pack 不可作为 4-Pack 本品的「直接对标」，跨档位比绝对售价无效；直接对标只取同台数竞品，邻接层只做「升级到 N-Pack」叙事（详见分析框架一.0，教训源自 B0EXAMPLE3）
 - **广告数据唯一来源 = SparkX AI MCP**：Step 6、活动诊断、思维导图全部依赖 `sparkx-*` 工具取数；未接入或 `get_user_authorized_context` 拿不到 profileIds，即按「依赖与硬门禁」中止并提示接入（参考 `sparkx-mcp-tenant-onboarding`），**绝不**用 sellersprite/sorftime/估算/历史/编造替代——缺广告数据 = 报告不成立
 - 报告文件命名: `{ASIN}_综合诊断报告.html`
 
@@ -326,7 +326,7 @@ AOV口径(硬约束): asin级 TotalSalesAmount÷OrderCount = **每单金额**, �
 - [ ] KPI环比数据计算正确（手动验算ACOS = Spend/Sales）
 - [ ] 竞品列表与类目实际Top sellers一致
 - [ ] 竞品对标已按套装配置分层：「直接对标」竞品与本品**同台数**；所有价格比较用**单台价**；未把单机/KIT/不同 Pack 当作多件装本品的直接对标（跨档位只做升级叙事）
-- [ ] Review 已按 skus 字段做**变体归属核对**：目标子ASIN自身差评与其他变体差评已分开统计；未把其他变体（如4A/10A）的差评扣到目标变体（如25A）头上推导根因；其他变体差评已归类为"父ASIN差评污染"并给出隔离/拆分/A+区隔解法（反例 B0F3C4FR8K）
+- [ ] Review 已按 skus 字段做**变体归属核对**：目标子ASIN自身差评与其他变体差评已分开统计；未把其他变体（如4A/10A）的差评扣到目标变体（如25A）头上推导根因；其他变体差评已归类为"父ASIN差评污染"并给出隔离/拆分/A+区隔解法（反例 B0EXAMPLE2）
 - [ ] 关键词排名数据为最新（检查updatedTime）
 - [ ] 价格序列已与 keepa buyBox 逐日序列交叉验证（月均偏差<10%），否则该节作废重取；禁止用 asin_sales_trend 价格列推导促销/价格类根因
 - [ ] 销量/销售额已与 SparkX 后台口径（TotalSalesAmount/OrderCount，偏差<20%）交叉验证；凡环比恶化结论涉及价格归因，必须先确认两窗口 keepa 价格确实不同

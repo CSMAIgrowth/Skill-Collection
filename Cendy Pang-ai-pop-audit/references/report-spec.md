@@ -52,7 +52,7 @@ Preserve operators and thresholds exactly. Do not add helpers that are not used 
 
 ## 4. Presentation
 
-- Follow the confirmed Zhio/Jiniu workbook hierarchy: dark campaign header, teal managed-setting header, amber score block, green recommendation column.
+- Follow the confirmed Customer A/Customer B workbook hierarchy: dark campaign header, teal managed-setting header, amber score block, green recommendation column.
 - Keep Chinese UI text readable, wrap long headers/advice, freeze the header and identifying columns, and enable filters on Sheets 1 and 3.
 - Use typed currency, percentage, count, and date formats.
 - Keep rating colors consistent and restrained.

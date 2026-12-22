@@ -79,7 +79,7 @@ CallMcpTool: get_entity_metadata
 
 将每组的主推/代表 ASIN 写入 groups.json 该组的 `asin` 字段, 并确保该 ASIN 也存在于 asins.json 中。多 ASIN 组选花费最高或销量最高的代表 ASIN, 引擎按单 ASIN 特征匹配。
 
-> 已实测验证 (2026-10-27, Nakkaa US): aiGroupId=893922 → campaign "SparkX AI NAS01318-KT-QYG" (campaignId 47323422) → productAd 返回 ASIN B0C2V5NM2J, 链路两跳可达。
+> 已实测验证 (2026-10-27, 某 US 店铺): aiGroupId=893922 → campaign "SparkX AI SKU-EXAMPLE" (campaignId 47323422) → productAd 返回 ASIN B0EXAMPLE6, 链路两跳可达。
 
 ### Step 3: 读取 ASIN 产品数据
 

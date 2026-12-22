@@ -36,7 +36,7 @@ get_ads_perf(
   pageSize=500, profileIds=[...])
 ```
 
-`p.target_` 即 ASIN（如 `B0D2XRXNGY`）。
+`p.target_` 即 ASIN（如 `B0EXAMPLE7`）。
 
 ### 2.1 target 维度的可用字段
 
@@ -79,7 +79,7 @@ adGroupId_  campaignId_  campaignType_  matchType_  profileId_  targetId_  targe
         "id": 444796523073589,
         "profileId": "2950993281269288",
         "campaignType": "sponsoredProducts",
-        "expression": [{"type": "asinSameAs", "value": "B0D2XRXNGY"}]
+        "expression": [{"type": "asinSameAs", "value": "B0EXAMPLE7"}]
       }
     ]
   }
