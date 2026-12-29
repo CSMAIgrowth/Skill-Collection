@@ -1,0 +1,23 @@
+version: "0.1.0"
+skill_id: sparkx-ops-seasonal-keyword-switch
+options:
+  - key: off_date
+    label: 淡季开始日期
+    default: null
+    required: true
+    note: 须确认年份、店铺时区、跨年及适用品线。
+  - key: peak_date
+    label: 旺季开始日期
+    default: null
+    required: true
+    note: 须确认年份、店铺时区、跨年及适用品线。
+  - key: off_lib
+    label: 淡季否词库
+    default: null
+    required: true
+    note: 运行时解析为唯一授权的普通词库 ID。
+  - key: peak_lib
+    label: 旺季放词库
+    default: null
+    required: true
+    note: 运行时解析为唯一授权的普通词库 ID；释放还须定位实际现有否词 ID。
