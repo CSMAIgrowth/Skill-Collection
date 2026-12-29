@@ -1,0 +1,22 @@
+version: "0.1.0"
+skill_id: sparkx-ops-ai-negative-weekly-review
+options:
+  - key: lookback
+    label: 复核最近几天的 AI 否词
+    default: 7
+    required: false
+  - key: whitelist
+    label: 不否定白名单（核心词、品牌词）
+    default: null
+    required: false
+    note: 需核对客户确认的来源、适用产品与作用层级。
+  - key: target_acos
+    label: 目标 ACOS
+    default: null
+    required: false
+    note: 未设置时不按 ACoS 达标与否判断误否。
+  - key: freq
+    label: 运行频率
+    default: 每周一 09:30
+    required: false
+    note: 以店铺当地时区配置；也可手动触发。
