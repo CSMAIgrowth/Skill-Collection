@@ -1,0 +1,20 @@
+version: "0.1.0"
+skill_id: sparkx-ops-wasted-spend-term-block
+options:
+  - key: days
+    label: 回看天数
+    default: 14
+    required: false
+  - key: spend
+    label: 花费阈值（美元）
+    default: 15
+    required: false
+    note: 原卡片为 USD；其他币种需按客户设置本地阈值。
+  - key: clicks
+    label: 点击阈值
+    default: 20
+    required: false
+  - key: scope
+    label: 检查范围
+    default: 全部在投活动
+    required: false
