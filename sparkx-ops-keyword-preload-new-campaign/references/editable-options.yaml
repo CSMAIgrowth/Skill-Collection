@@ -1,0 +1,18 @@
+version: "0.1.0"
+skill_id: sparkx-ops-keyword-preload-new-campaign
+options:
+  - key: naming
+    label: 活动命名规则
+    default: 如「产品线-广告类型-匹配方式」
+    required: false
+    note: 仅辅助识别，需与活动 ID、推广商品及产品线归属核对。
+  - key: neg_lib
+    label: 历史否词库
+    default: null
+    required: true
+    note: 运行前解析为唯一授权普通词库 ID，核对用途与作用范围。
+  - key: good_lib
+    label: 优质词库
+    default: null
+    required: true
+    note: 运行前解析为唯一授权普通词库 ID，核对商品相关性和目标广告组能力。
