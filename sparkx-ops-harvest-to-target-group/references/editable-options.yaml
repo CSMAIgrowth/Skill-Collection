@@ -1,0 +1,25 @@
+version: "0.1.0"
+skill_id: sparkx-ops-harvest-to-target-group
+options:
+  - key: source
+    label: 收割来源活动
+    default: 自动、广泛活动
+    required: true
+  - key: target
+    label: 承接广告组
+    default: null
+    required: true
+    note: 由名称解析到唯一 ID；重名或失效时不可执行。
+  - key: min_orders
+    label: 最低订单数
+    default: 2
+    required: false
+  - key: max_acos
+    label: ACOS 上限
+    default: 目标 ACOS
+    required: false
+  - key: blacklist
+    label: 不收割词（品牌词、泛大词）
+    default: null
+    required: false
+    note: 由客户配置范围；空值不等于自动允许所有品牌词。
