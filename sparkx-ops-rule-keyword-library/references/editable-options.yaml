@@ -1,0 +1,21 @@
+version: "0.1.0"
+skill_id: sparkx-ops-rule-keyword-library
+options:
+  - key: roots
+    label: 词根
+    default: null
+    required: true
+  - key: aba_rank
+    label: ABA 排名阈值
+    default: 前 5 万
+    required: false
+  - key: cvr
+    label: 转化率下限
+    default: 8%
+    required: false
+    note: 须另确认数据源、公式、样本与窗口。
+  - key: lib
+    label: 写入的词库
+    default: 优质词库
+    required: true
+    note: 运行前解析成唯一可编辑普通词库 ID。
