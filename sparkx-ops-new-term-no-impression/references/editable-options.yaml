@@ -1,0 +1,18 @@
+version: "0.1.0"
+skill_id: sparkx-ops-new-term-no-impression
+options:
+  - key: days
+    label: 投放满几天
+    default: 7
+    required: false
+    note: 指有可信启用时间且可投放的有效观察天数，停投与同步失败需单列。
+  - key: min_impr
+    label: 曝光下限
+    default: 100
+    required: false
+    note: 客户设置的提醒阈值，不是通用优化门槛。
+  - key: min_clicks
+    label: 点击下限
+    default: 3
+    required: false
+    note: 与曝光合看，避免把有曝光但低点击直接归因于竞价。
