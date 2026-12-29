@@ -1,0 +1,26 @@
+version: "0.1.0"
+skill_id: sparkx-ops-incremental-keyword-feed
+options:
+  - key: lines
+    label: 目标产品线 / ASIN
+    default: null
+    required: true
+  - key: sources
+    label: 加词来源
+    default: [搜索词报告, ABA 热词, 竞品关键词, 规则词库]
+    required: false
+  - key: min_orders
+    label: 来源词最低订单数
+    default: 2
+    required: false
+    note: 只对有店铺广告订单的来源生效。
+  - key: max_acos
+    label: 来源词 ACOS 上限
+    default: 产品线目标 ACOS
+    required: false
+    note: 目标未知或销售额为零时不能按此项筛选。
+  - key: freq
+    label: 运行频率
+    default: 每周一 10:00
+    required: false
+    note: 以店铺当地时区配置；也可手动触发。
