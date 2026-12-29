@@ -1,0 +1,23 @@
+version: "0.1.0"
+skill_id: sparkx-ops-weekend-budget-bid-cut
+options:
+  - key: budget_cut
+    label: 周末预算降幅
+    default: 50%
+    required: false
+    note: 仅为客户可调候选幅度，执行前按证据与平台上下限核对。
+  - key: bid_cut
+    label: 周末竞价降幅
+    default: 20%
+    required: false
+    note: 逐竞价对象计算，不用平均竞价替代原值。
+  - key: days
+    label: 生效日期
+    default: 周六、周日
+    required: false
+    note: 以店铺当地时区和客户节假日日历确定开始、结束与恢复时间。
+  - key: exclude
+    label: 例外活动 / ASIN
+    default: null
+    required: false
+    note: 源卡示例为大促活动；运行时核对具体 ID 与商品范围。
