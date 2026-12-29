@@ -1,5 +1,8 @@
-version: "0.1.0"
+version: "0.2.0"
 skill_id: sparkx-ops-ai-negative-weekly-review
+source_cards:
+  ai-negative-weekly-review: [lookback, whitelist, target_acos, freq]
+  recover-mis-negated: [days, target_acos]
 options:
   - key: lookback
     label: 复核最近几天的 AI 否词
@@ -20,3 +23,8 @@ options:
     default: 每周一 09:30
     required: false
     note: 以店铺当地时区配置；也可手动触发。
+  - key: days
+    label: 否定前表现回看天数
+    default: 60
+    required: false
+    note: 原“误否词捞回”卡片的回看天数；仅能在否定时间有证据时形成严格的“否定前”窗口。
